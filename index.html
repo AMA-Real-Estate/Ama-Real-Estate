@@ -351,18 +351,25 @@ footer p {
   </div>
 
   <div class="filters">
-    <input type="text" id="search" placeholder="Buscar propiedad...">
+  <select id="zone">
+  <option value="">Todas las zonas</option>
+  <option value="Centro">Centro</option>
+  <option value="Aldea Zama">Aldea Zama</option>
+  <option value="La Veleta">La Veleta</option>
+  <option value="Región 15">Región 15</option>
+  <option value="Región 8">Región 8</option>
+  <option value="Tumben Kaa">Tumben Kaa</option>
+  <option value="Villas Tulum">Villas Tulum</option>
+  <option value="Riviera Tulum">Riviera Tulum</option>
+</select>
 
-    <select id="zone">
-      <option value="">Todas las zonas</option>
-    </select>
-
-    <select id="rooms">
-      <option value="">Habitaciones</option>
-      <option value="1">1 habitación</option>
-      <option value="2">2 habitaciones</option>
-      <option value="3">3 habitaciones</option>
-    </select>
+<select id="rooms">
+  <option value="">Todas las opciones</option>
+  <option value="estudio">Estudio</option>
+  <option value="1">1 recámara</option>
+  <option value="2">2 recámaras</option>
+  <option value="3">3 recámaras</option>
+</select>
   </div>
 
   <div class="property-grid" id="propertyGrid"></div>
