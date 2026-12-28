@@ -1,1 +1,469 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMA Real Estate | Administración</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --brown:#493326;
+  --beige:#e9dfd1;
+  --cream:#f8f5ef;
+  --white:#fff;
+  --text:#292521;
+  --green:#28734e;
+  --red:#a33d35;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+header {
+  background:var(--brown);
+  color:white;
+  padding:25px 18px;
+  text-align:center;
+}
+.logo {
+  font-family:Georgia,serif;
+  font-size:36px;
+  letter-spacing:5px;
+}
+header p {
+  margin:5px 0 0;
+  font-size:11px;
+  letter-spacing:4px;
+}
+main {
+  max-width:850px;
+  margin:25px auto;
+  padding:0 15px 40px;
+}
+.card {
+  background:white;
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 3px 15px #0000000c;
+}
+h2 {
+  color:var(--brown);
+  margin-top:0;
+  font-family:Georgia,serif;
+}
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:14px 0 6px;
+}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd4c9;
+  border-radius:7px;
+  font-size:15px;
+  background:white;
+}
+textarea {min-height:85px;resize:vertical}
+button {
+  border:0;
+  border-radius:7px;
+  padding:12px 17px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.primary {
+  background:var(--brown);
+  color:white;
+}
+.secondary {
+  background:var(--beige);
+  color:var(--brown);
+}
+.danger {
+  background:#f5e5e3;
+  color:var(--red);
+}
+.success {
+  background:var(--green);
+  color:white;
+}
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.hidden {display:none!important}
+.property {
+  border:1px solid #e8e0d6;
+  padding:15px;
+  border-radius:9px;
+  margin-top:12px;
+}
+.property h3 {margin:0 0 6px;color:var(--brown)}
+.muted {color:#777;font-size:13px}
+#message {margin-top:12px;font-size:14px}
+.topline {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+@media(max-width:550px) {
+  .grid {grid-template-columns:1fr}
+  .card {padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AMA</div>
+  <p>REAL ESTATE</p>
+</header>
+
+<main>
+
+<section id="login" class="card">
+  <h2>Acceso administrador</h2>
+  <p class="muted">Ingresá con tu usuario autorizado de AMA.</p>
+
+  <form id="loginForm">
+    <label>Correo electrónico</label>
+    <input type="email" id="email" required>
+
+    <label>Contraseña</label>
+    <input type="password" id="password" required>
+
+    <div class="actions">
+      <button class="primary" type="submit">Ingresar</button>
+    </div>
+  </form>
+  <div id="loginMessage"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="card topline">
+    <div>
+      <h2>Panel de administración</h2>
+      <p class="muted">Gestión de propiedades AMA Real Estate</p>
+    </div>
+    <button class="secondary" id="logout">Cerrar sesión</button>
+  </div>
+
+  <div class="card">
+    <h2 id="formTitle">Agregar propiedad</h2>
+
+    <form id="propertyForm">
+
+      <input type="hidden" id="propertyId">
+
+      <label>Nombre de la propiedad</label>
+      <input id="title" required placeholder="Ej. Departamento en Complejo Sukuun">
+
+      <div class="grid">
+        <div>
+          <label>Zona</label>
+          <input id="zone" placeholder="Ej. La Veleta">
+        </div>
+        <div>
+          <label>Precio mensual (MXN)</label>
+          <input id="price" type="number" min="0" required>
+        </div>
+        <div>
+          <label>Recámaras</label>
+          <input id="rooms" type="number" min="0">
+        </div>
+        <div>
+          <label>Baños</label>
+          <input id="bathrooms" type="number" min="0">
+        </div>
+      </div>
+
+      <label>Descripción</label>
+      <textarea id="description" placeholder="Describí la propiedad..."></textarea>
+
+      <label>Características</label>
+      <textarea id="features" placeholder="Una característica por línea. Ej.&#10;Cocina equipada&#10;Alberca&#10;Pet friendly"></textarea>
+
+      <label>Enlaces de fotos</label>
+      <textarea id="photos" placeholder="Pegá una URL directa de imagen por línea."></textarea>
+      <p class="muted">Para la galería, usá enlaces directos a imágenes. El enlace de una carpeta de Drive va en el campo siguiente.</p>
+
+      <label>Enlace al álbum de Google Drive</label>
+      <input id="driveAlbum" type="url" placeholder="https://drive.google.com/drive/folders/...">
+
+      <label>Ubicación en Google Maps</label>
+      <input id="location" type="url" placeholder="https://maps.app.goo.gl/...">
+
+      <label>WhatsApp de contacto (con código de país)</label>
+      <input id="whatsapp" placeholder="529845438962">
+
+      <div class="grid">
+        <div>
+          <label>Amueblado</label>
+          <select id="furnished">
+            <option value="false">No</option>
+            <option value="true">Sí</option>
+          </select>
+        </div>
+        <div>
+          <label>Disponibilidad</label>
+          <select id="status">
+            <option value="disponible">Disponible</option>
+            <option value="reservada">Reservada</option>
+            <option value="rentada">Rentada</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="submit" id="saveButton">Guardar propiedad</button>
+        <button class="secondary" type="button" id="cancelEdit">Limpiar formulario</button>
+      </div>
+
+      <div id="formMessage"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="topline">
+      <h2>Propiedades cargadas</h2>
+      <button class="secondary" id="refresh">Actualizar lista</button>
+    </div>
+    <div id="propertyList">Cargando propiedades...</div>
+  </div>
+
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://sstnwjzdhialfkhjuced.supabase.co";
+const SUPABASE_KEY = "sb_publishable_K9ItGXOU7EbJXUMXuHYxdA";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const loginSection = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
+const formMessage = document.getElementById("formMessage");
+
+function showMessage(element, message, error=false) {
+  element.textContent = message;
+  element.style.color = error ? "#a33d35" : "#28734e";
+}
+
+async function checkSession() {
+  const {data,error} = await db.auth.getSession();
+
+  if (error || !data.session) {
+    loginSection.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+    return;
+  }
+
+  const {data:userData,error:userError} = await db.auth.getUser();
+
+  if (userError || !userData.user ||
+      userData.user.app_metadata?.role !== "admin") {
+    await db.auth.signOut();
+    showMessage(loginMessage,"Esta cuenta no tiene permisos de administrador.",true);
+    return;
+  }
+
+  loginSection.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  loadProperties();
+}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  showMessage(loginMessage,"Ingresando...");
+
+  const {error} = await db.auth.signInWithPassword({
+    email:document.getElementById("email").value,
+    password:document.getElementById("password").value
+  });
+
+  if (error) {
+    showMessage(loginMessage,"No se pudo iniciar sesión. Revisá tus datos.",true);
+    return;
+  }
+
+  await checkSession();
+});
+
+document.getElementById("logout").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  location.reload();
+});
+
+function getLines(value) {
+  return value.split(/\n|,/).map(x=>x.trim()).filter(Boolean);
+}
+
+function clearForm() {
+  document.getElementById("propertyForm").reset();
+  document.getElementById("propertyId").value="";
+  document.getElementById("formTitle").textContent="Agregar propiedad";
+  document.getElementById("saveButton").textContent="Guardar propiedad";
+  formMessage.textContent="";
+}
+
+document.getElementById("cancelEdit").addEventListener("click",clearForm);
+
+document.getElementById("propertyForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const id = document.getElementById("propertyId").value;
+
+  const property = {
+    title:document.getElementById("title").value.trim(),
+    zone:document.getElementById("zone").value.trim(),
+    price:Number(document.getElementById("price").value),
+    rooms:document.getElementById("rooms").value === "" ? null : Number(document.getElementById("rooms").value),
+    bathrooms:document.getElementById("bathrooms").value === "" ? null : Number(document.getElementById("bathrooms").value),
+    description:document.getElementById("description").value.trim(),
+    features:getLines(document.getElementById("features").value),
+    photos:getLines(document.getElementById("photos").value),
+    drive_album:document.getElementById("driveAlbum").value.trim(),
+    location_url:document.getElementById("location").value.trim(),
+    whatsapp:document.getElementById("whatsapp").value.trim(),
+    furnished:document.getElementById("furnished").value === "true",
+    status:document.getElementById("status").value,
+    updated_at:new Date().toISOString()
+  };
+
+  showMessage(formMessage,"Guardando...");
+
+  let result;
+
+  if (id) {
+    result = await db.from("properties").update(property).eq("id",id);
+  } else {
+    result = await db.from("properties").insert(property);
+  }
+
+  if (result.error) {
+    showMessage(formMessage,"Error al guardar: "+result.error.message,true);
+    return;
+  }
+
+  showMessage(formMessage,"¡Propiedad guardada correctamente!");
+  clearForm();
+  loadProperties();
+});
+
+async function loadProperties() {
+  const container = document.getElementById("propertyList");
+  container.textContent="Cargando...";
+
+  const {data,error} = await db
+    .from("properties")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    container.textContent="No se pudieron cargar las propiedades: "+error.message;
+    return;
+  }
+
+  container.innerHTML="";
+
+  if (!data.length) {
+    container.textContent="Todavía no hay propiedades cargadas.";
+    return;
+  }
+
+  data.forEach(p=>{
+    const card=document.createElement("div");
+    card.className="property";
+
+    const name=document.createElement("h3");
+    name.textContent=p.title;
+
+    const info=document.createElement("p");
+    info.className="muted";
+    info.textContent=(p.zone || "Sin zona")+" · $"+Number(p.price || 0).toLocaleString("es-MX")+" MXN · "+(p.status || "");
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const edit=document.createElement("button");
+    edit.className="secondary";
+    edit.textContent="Editar";
+    edit.addEventListener("click",()=>editProperty(p));
+
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="Eliminar";
+    remove.addEventListener("click",()=>deleteProperty(p.id,p.title));
+
+    actions.append(edit,remove);
+    card.append(name,info,actions);
+    container.append(card);
+  });
+}
+
+function editProperty(p) {
+  document.getElementById("propertyId").value=p.id;
+  document.getElementById("title").value=p.title || "";
+  document.getElementById("zone").value=p.zone || "";
+  document.getElementById("price").value=p.price ?? "";
+  document.getElementById("rooms").value=p.rooms ?? "";
+  document.getElementById("bathrooms").value=p.bathrooms ?? "";
+  document.getElementById("description").value=p.description || "";
+  document.getElementById("features").value=(p.features || []).join("\n");
+  document.getElementById("photos").value=(p.photos || []).join("\n");
+  document.getElementById("driveAlbum").value=p.drive_album || "";
+  document.getElementById("location").value=p.location_url || "";
+  document.getElementById("whatsapp").value=p.whatsapp || "";
+  document.getElementById("furnished").value=String(!!p.furnished);
+  document.getElementById("status").value=p.status || "disponible";
+  document.getElementById("formTitle").textContent="Editar propiedad";
+  document.getElementById("saveButton").textContent="Guardar cambios";
+  document.getElementById("propertyForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function deleteProperty(id,title) {
+  if (!confirm("¿Querés eliminar la propiedad "+title+"?")) return;
+
+  const {error}=await db.from("properties").delete().eq("id",id);
+
+  if (error) {
+    alert("No se pudo eliminar: "+error.message);
+    return;
+  }
+
+  alert("Propiedad eliminada.");
+  loadProperties();
+}
+
+document.getElementById("refresh").addEventListener("click",loadProperties);
+
+checkSession();
+</script>
+
+</body>
+</html>
+
