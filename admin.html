@@ -306,8 +306,9 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
   });
 
   if (error) {
-    showMessage(loginMessage,"No se pudo iniciar sesión. Revisá tus datos.",true);
-    return;
+  showMessage(loginMessage,"Error: " + error.message,true);
+  return;
+  }
   }
 
   await checkSession();
