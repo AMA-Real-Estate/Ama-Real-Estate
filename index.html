@@ -3,73 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>AMA Real Estate | Rentas en Tulum</title>
+
 <meta name="description" content="Descubrí propiedades en renta en Tulum con AMA Real Estate. Tu puerta al paraíso en Tulum.">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-.property-gallery {
-  position: relative;
-  width: 100%;
-  height: 260px;
-  overflow: hidden;
-  background: #e9e1d5;
-}
 
-.gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.gallery-prev,
-.gallery-next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(40, 30, 23, 0.75);
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-.gallery-prev {
-  left: 12px;
-}
-
-.gallery-next {
-  right: 12px;
-}
-
-.gallery-counter {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: rgba(40, 30, 23, 0.75);
-  color: white;
-  padding: 5px 11px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-.property-info a {
-  display: inline-block;
-  margin: 8px 8px 0 0;
-  padding: 10px 14px;
-  background: #6b4b35;
-  color: white;
-  text-decoration: none;
-  border-radius: 4px;
-  font-size: 13px;
-}
-
-.property-info a:hover {
-  background: #493222;
-}
 <style>
 :root {
   --brown: #49352c;
@@ -151,26 +91,6 @@ nav a:hover {
   display: none;
 }
 
-.hero-content {
-  color: white;
-  max-width: 700px;
-}
-
-.hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(42px, 7vw, 68px);
-  font-weight: 300;
-  line-height: 1.05;
-  margin-bottom: 20px;
-}
-
-.hero p {
-  font-size: 12px;
-  letter-spacing: 3px;
-  line-height: 2;
-  text-transform: uppercase;
-}
-
 .section {
   max-width: 1150px;
   margin: auto;
@@ -211,7 +131,6 @@ nav a:hover {
   margin-bottom: 35px;
 }
 
-.filters input,
 .filters select {
   min-width: 170px;
   padding: 13px;
@@ -253,12 +172,56 @@ nav a:hover {
 .property-card {
   background: white;
   border: 1px solid #e8e0d7;
+  overflow: hidden;
 }
 
-.property-card img {
+.property-gallery {
+  position: relative;
   width: 100%;
-  height: 230px;
+  height: 260px;
+  overflow: hidden;
+  background: #e9e1d5;
+}
+
+.property-gallery .gallery-image {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+.gallery-prev,
+.gallery-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(40, 30, 23, 0.75);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.gallery-prev {
+  left: 12px;
+}
+
+.gallery-next {
+  right: 12px;
+}
+
+.gallery-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(40, 30, 23, 0.75);
+  color: white;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
 }
 
 .property-info {
@@ -282,6 +245,21 @@ nav a:hover {
   font-size: 15px !important;
   font-weight: 600;
   color: var(--brown);
+}
+
+.property-info a {
+  display: inline-block;
+  margin: 12px 8px 0 0;
+  padding: 10px 14px;
+  background: #6b4b35;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.property-info a:hover {
+  background: #493222;
 }
 
 .contact {
@@ -365,10 +343,6 @@ footer p {
     font-size: 9px;
   }
 
-  .hero {
-    min-height: 390px;
-  }
-
   .section {
     padding: 55px 16px;
   }
@@ -377,9 +351,12 @@ footer p {
     flex-direction: column;
   }
 
-  .filters input,
   .filters select {
     width: 100%;
+  }
+
+  .property-gallery {
+    height: 230px;
   }
 }
 </style>
@@ -400,8 +377,7 @@ footer p {
 </nav>
 
 <section class="hero">
-  <div class="hero-content">
-  </div>
+  <div class="hero-content"></div>
 </section>
 
 <section class="section" id="propiedades">
@@ -413,33 +389,37 @@ footer p {
   </div>
 
   <div class="filters">
-  <select id="zone">
-  <option value="">Todas las zonas</option>
-  <option value="Centro">Centro</option>
-  <option value="Aldea Zama">Aldea Zama</option>
-  <option value="La Veleta">La Veleta</option>
-  <option value="Región 15">Región 15</option>
-  <option value="Región 8">Región 8</option>
-  <option value="Tumben Kaa">Tumben Kaa</option>
-  <option value="Villas Tulum">Villas Tulum</option>
-  <option value="Riviera Tulum">Riviera Tulum</option>
-</select>
 
-<select id="rooms">
-  <option value="">Todas las opciones</option>
-  <option value="estudio">Estudio</option>
-  <option value="1">1 recámara</option>
-  <option value="2">2 recámaras</option>
-  <option value="3">3 recámaras</option>
-</select>
+    <select id="zone">
+      <option value="">Todas las zonas</option>
+      <option value="Centro">Centro</option>
+      <option value="Aldea Zama">Aldea Zama</option>
+      <option value="La Veleta">La Veleta</option>
+      <option value="Región 15">Región 15</option>
+      <option value="Región 8">Región 8</option>
+      <option value="Tumben Kaa">Tumben Kaa</option>
+      <option value="Villas Tulum">Villas Tulum</option>
+      <option value="Riviera Tulum">Riviera Tulum</option>
+    </select>
+
+    <select id="rooms">
+      <option value="">Todas las opciones</option>
+      <option value="estudio">Estudio</option>
+      <option value="1">1 recámara</option>
+      <option value="2">2 recámaras</option>
+      <option value="3">3 recámaras</option>
+    </select>
+
   </div>
 
   <div class="property-grid" id="propertyGrid"></div>
 
   <div class="empty-state" id="emptyState">
     <h3>Próximamente</h3>
-    <p>Estamos preparando nuestra selección de propiedades en renta en Tulum.<br>
-    Consultanos para conocer las opciones disponibles.</p>
+    <p>
+      Estamos preparando nuestra selección de propiedades en renta en Tulum.<br>
+      Consultanos para conocer las opciones disponibles.
+    </p>
   </div>
 
 </section>
@@ -458,37 +438,15 @@ footer p {
 </footer>
 
 <script>
-/*
-  Las propiedades se cargarán manualmente aquí.
-  No agregues datos hasta que preparemos juntos la primera ficha.
-*/
-const properties = [
-  {
-    id: 1,
-    title: "Departamento en renta",
-    price: 0,
-    zone: "La Veleta",
-    rooms: 1,
-    bathrooms: 1,
-    furnished: true,
-    description: "Descripción de la propiedad.",
-    features: [],
-    photos: [
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    driveAlbum: "",
-    whatsapp: ""
-  }
-];
+
+/* Las propiedades reales se agregarán aquí. */
+const properties = [];
 
 const grid = document.getElementById('propertyGrid');
 const empty = document.getElementById('emptyState');
 
 function renderProperties() {
+
   const zone = document.getElementById('zone').value;
   const rooms = document.getElementById('rooms').value;
 
@@ -500,79 +458,106 @@ function renderProperties() {
   grid.innerHTML = '';
 
   filtered.forEach(property => {
+
     const card = document.createElement('article');
     card.className = 'property-card';
 
-    const photos = property.photos.filter(photo => photo.trim() !== '');
+    const photos = (property.photos || []).filter(photo =>
+      typeof photo === 'string' && photo.trim() !== ''
+    );
 
-    card.innerHTML = `
+    const gallery = photos.length ? `
       <div class="property-gallery">
-        <img class="gallery-image"
-          src="${photos[0] || ''}"
-          alt="${property.title}"
-          onerror="this.style.display='none'">
 
-        <button class="gallery-prev" type="button">‹</button>
-        <button class="gallery-next" type="button">›</button>
+        <img class="gallery-image"
+          src="${photos[0]}"
+          alt="${property.title}">
+
+        <button class="gallery-prev" type="button" aria-label="Foto anterior">‹</button>
+        <button class="gallery-next" type="button" aria-label="Foto siguiente">›</button>
 
         <div class="gallery-counter">
           <span class="gallery-current">1</span> / ${photos.length}
         </div>
+
       </div>
+    ` : '';
+
+    const price = property.price
+      ? '$' + Number(property.price).toLocaleString('es-MX') + ' MXN'
+      : 'Consultar precio';
+
+    const roomText = property.rooms === 'estudio'
+      ? 'Estudio'
+      : property.rooms + ' recámara(s)';
+
+    const featureText = (property.features || []).join(' · ');
+
+    const driveLink = property.driveAlbum
+      ? `<a href="${property.driveAlbum}" target="_blank" rel="noopener">Ver álbum completo</a>`
+      : '';
+
+    const whatsappLink = property.whatsapp
+      ? `<a href="https://wa.me/${property.whatsapp}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`
+      : '';
+
+    card.innerHTML = `
+      ${gallery}
 
       <div class="property-info">
+
         <h3>${property.title}</h3>
+
         <p>${property.zone}</p>
-        <p>${property.description}</p>
 
-        <p class="property-price">
-          ${property.price ? '$' + Number(property.price).toLocaleString('es-MX') + ' MXN' : 'Consultar precio'}
-        </p>
+        <p>${property.description || ''}</p>
 
-        <p>${property.rooms === 'estudio' ? 'Estudio' : property.rooms + ' recámara(s)'} · ${property.bathrooms} baño(s)</p>
+        <p class="property-price">${price}</p>
+
+        <p>${roomText} · ${property.bathrooms || 0} baño(s)</p>
 
         <p>${property.furnished ? 'Amueblado' : 'Sin amueblar'}</p>
 
-        <p>${property.features.join(' · ')}</p>
+        ${featureText ? `<p>${featureText}</p>` : ''}
 
-        <a href="${property.driveAlbum}" target="_blank" rel="noopener">
-          Ver álbum completo
-        </a>
+        ${driveLink}
 
-        <a href="https://wa.me/${property.whatsapp}" target="_blank" rel="noopener">
-          Consultar por WhatsApp
-        </a>
+        ${whatsappLink}
+
       </div>
     `;
 
     grid.appendChild(card);
 
-    let currentPhoto = 0;
-    const image = card.querySelector('.gallery-image');
-    const counter = card.querySelector('.gallery-current');
+    if (photos.length) {
 
-    function showPhoto(index) {
-      if (!photos.length) return;
-      currentPhoto = (index + photos.length) % photos.length;
-      image.style.display = 'block';
-      image.src = photos[currentPhoto];
-      counter.textContent = currentPhoto + 1;
+      let currentPhoto = 0;
+
+      const image = card.querySelector('.gallery-image');
+      const counter = card.querySelector('.gallery-current');
+
+      function showPhoto(index) {
+
+        currentPhoto = (index + photos.length) % photos.length;
+
+        image.src = photos[currentPhoto];
+        counter.textContent = currentPhoto + 1;
+      }
+
+      card.querySelector('.gallery-prev').addEventListener('click', () => {
+        showPhoto(currentPhoto - 1);
+      });
+
+      card.querySelector('.gallery-next').addEventListener('click', () => {
+        showPhoto(currentPhoto + 1);
+      });
+
     }
 
-    card.querySelector('.gallery-prev').addEventListener('click', () => {
-      showPhoto(currentPhoto - 1);
-    });
-
-    card.querySelector('.gallery-next').addEventListener('click', () => {
-      showPhoto(currentPhoto + 1);
-    });
-
-    if (!photos.length) {
-      card.querySelector('.property-gallery').style.display = 'none';
-    }
   });
 
   empty.style.display = filtered.length ? 'none' : 'block';
+
 }
 
 ['zone', 'rooms'].forEach(id => {
@@ -580,6 +565,7 @@ function renderProperties() {
 });
 
 renderProperties();
+
 </script>
 
 </body>
