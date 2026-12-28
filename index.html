@@ -18,6 +18,8 @@
   --cream: #f7f4ef;
   --white: #ffffff;
   --text: #3b332e;
+  --whatsapp: #25D366;
+  --whatsapp-dark: #1ebe5d;
 }
 
 * {
@@ -173,6 +175,12 @@ nav a:hover {
   background: white;
   border: 1px solid #e8e0d7;
   overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(73, 53, 44, 0.09);
 }
 
 .property-gallery {
@@ -195,14 +203,24 @@ nav a:hover {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(40, 30, 23, 0.75);
-  color: white;
-  border: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: #493222;
+  border: 1px solid #e5d7c6;
   border-radius: 50%;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   font-size: 25px;
+  font-weight: 300;
   cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.gallery-prev:hover,
+.gallery-next:hover {
+  background: #6b4b35;
+  color: white;
+  transform: translateY(-50%) scale(1.08);
 }
 
 .gallery-prev {
@@ -248,18 +266,40 @@ nav a:hover {
 }
 
 .property-info a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin: 12px 8px 0 0;
-  padding: 10px 14px;
-  background: #6b4b35;
-  color: white;
+  padding: 12px 18px;
+  background: #eee5d8;
+  color: #493222;
   text-decoration: none;
-  border-radius: 4px;
+  border: 1px solid #d5c3ad;
+  border-radius: 30px;
   font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
 }
 
 .property-info a:hover {
-  background: #493222;
+  background: #6b4b35;
+  color: #ffffff;
+  border-color: #6b4b35;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(73, 50, 34, 0.18);
+}
+
+.property-info a.property-whatsapp {
+  background: var(--whatsapp);
+  color: white;
+  border-color: var(--whatsapp);
+}
+
+.property-info a.property-whatsapp:hover {
+  background: var(--whatsapp-dark);
+  border-color: var(--whatsapp-dark);
 }
 
 .contact {
@@ -289,18 +329,34 @@ nav a:hover {
 }
 
 .whatsapp {
-  display: inline-block;
-  padding: 14px 28px;
-  border: 1px solid var(--beige);
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 25px;
+  background: var(--whatsapp);
+  color: #ffffff;
   text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.22);
+  transition: all 0.3s ease;
 }
 
 .whatsapp:hover {
-  background: var(--beige);
-  color: var(--brown);
+  background: var(--whatsapp-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 footer {
@@ -428,7 +484,18 @@ footer p {
   <span>ESTAMOS PARA AYUDARTE</span>
   <h2>Encontrá tu lugar en Tulum</h2>
   <p>Contactá a AMA Real Estate y recibí asesoramiento personalizado.</p>
-  <a class="whatsapp" href="#contacto">CONSULTAR POR WHATSAPP</a>
+
+  <a class="whatsapp"
+     href="https://wa.me/529845438962?text=Hola%2C%20quisiera%20consultar%20por%20una%20propiedad%20en%20Tulum."
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16 .5A15.5 15.5 0 0 0 2.6 23.8L.5 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.2c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.7zm7-9.5c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.3-2.9-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 .9.4 1.7.7 2.3.8 1 .3 1.9.2 2.6.1.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+
+    CONSULTAR POR WHATSAPP
+  </a>
 </section>
 
 <footer>
@@ -498,7 +565,7 @@ function renderProperties() {
       : '';
 
     const whatsappLink = property.whatsapp
-      ? `<a href="https://wa.me/${property.whatsapp}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`
+      ? `<a class="property-whatsapp" href="https://wa.me/${String(property.whatsapp).replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>`
       : '';
 
     card.innerHTML = `
