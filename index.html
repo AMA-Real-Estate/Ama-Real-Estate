@@ -1,31 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AMA Real Estate | Rentas en Tulum</title>
+<meta name="description" content="Encuentra tu próximo hogar en Tulum con AMA Real Estate. Departamentos y propiedades en renta.">
 
-<meta name="description" content="Descubrí propiedades en renta en Tulum con AMA Real Estate. Tu puerta al paraíso en Tulum.">
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --brown: #49352c;
-  --dark: #211b18;
-  --beige: #d9c7ae;
-  --cream: #f7f4ef;
+  --brown: #49372c;
+  --brown-dark: #30231d;
+  --beige: #e9dfd0;
+  --beige-dark: #d8c6af;
+  --cream: #faf8f4;
   --white: #ffffff;
-  --text: #3b332e;
-  --whatsapp: #25D366;
-  --whatsapp-dark: #1ebe5d;
+  --text: #302923;
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
@@ -36,93 +36,80 @@ body {
   background: var(--cream);
   color: var(--text);
   font-family: 'Montserrat', sans-serif;
-  font-weight: 300;
 }
 
 header {
-  background: var(--cream);
+  background: var(--white);
+  padding: 24px 18px 18px;
   text-align: center;
-  padding: 30px 15px 24px;
+  border-bottom: 1px solid #eee8df;
 }
 
 .logo {
+  color: var(--brown);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 76px;
-  font-weight: 300;
-  letter-spacing: 12px;
-  line-height: 1;
-  color: var(--brown);
-}
-
-.brand {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
+  font-size: 54px;
+  font-weight: 500;
   letter-spacing: 7px;
-  margin-top: 8px;
+  line-height: 1;
+}
+
+.logo-subtitle {
+  font-size: 10px;
+  letter-spacing: 6px;
+  margin-top: 7px;
   color: var(--brown);
 }
 
-.slogan {
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 15px;
-  color: #8c7868;
-  text-transform: uppercase;
+.tagline {
+  font-size: 11px;
+  margin-top: 12px;
+  color: #8b796b;
+  letter-spacing: 1px;
 }
 
 nav {
-  background: var(--brown);
   display: flex;
   justify-content: center;
-  gap: 38px;
+  gap: 28px;
   padding: 17px 10px;
+  background: var(--white);
+  border-bottom: 1px solid #eee8df;
 }
 
 nav a {
-  color: white;
   text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-nav a:hover {
-  color: var(--beige);
+  color: var(--brown);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .hero {
   display: none;
 }
 
-.section {
-  max-width: 1150px;
-  margin: auto;
-  padding: 75px 22px;
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
 }
 
-.section-heading {
+.section-title {
   text-align: center;
-  margin-bottom: 38px;
+  padding: 45px 10px 28px;
 }
 
-.section-heading span {
-  color: #9b8069;
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-.section-heading h2 {
+.section-title h1 {
   font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 500;
   color: var(--brown);
-  font-size: 43px;
-  font-weight: 400;
-  margin-top: 8px;
 }
 
-.section-heading p {
+.section-title p {
   font-size: 12px;
-  margin-top: 10px;
-  color: #81766e;
+  color: #8b796b;
+  margin-top: 8px;
 }
 
 .filters {
@@ -130,289 +117,266 @@ nav a:hover {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 35px;
+  margin-bottom: 32px;
 }
 
 .filters select {
   min-width: 170px;
-  padding: 13px;
-  border: 1px solid #ded5ca;
+  padding: 12px 14px;
+  border: 1px solid #d8cbbd;
+  border-radius: 5px;
   background: white;
-  color: var(--text);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  outline: none;
-}
-
-.empty-state {
-  text-align: center;
-  background: white;
-  padding: 55px 20px;
-  border: 1px solid #e9e1d7;
-}
-
-.empty-state h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  font-weight: 400;
   color: var(--brown);
-  margin-bottom: 12px;
-}
-
-.empty-state p {
+  font-family: inherit;
   font-size: 12px;
-  line-height: 1.8;
-  color: #81766e;
 }
 
 .property-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
+  padding-bottom: 45px;
 }
 
 .property-card {
   background: white;
-  border: 1px solid #e8e0d7;
+  border: 1px solid #eee7de;
+  border-radius: 8px;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 5px 20px rgba(48, 35, 29, 0.06);
 }
 
-.property-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(73, 53, 44, 0.09);
-}
-
-.property-gallery {
+.gallery {
   position: relative;
   width: 100%;
-  height: 260px;
+  aspect-ratio: 4 / 3;
+  background: var(--beige);
   overflow: hidden;
-  background: #e9e1d5;
 }
 
-.property-gallery .gallery-image {
+.gallery-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.gallery-prev,
-.gallery-next {
+.gallery-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brown);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+}
+
+.gallery-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.94);
-  color: #493222;
-  border: 1px solid #e5d7c6;
+  width: 36px;
+  height: 36px;
+  border: none;
   border-radius: 50%;
-  width: 42px;
-  height: 42px;
-  font-size: 25px;
-  font-weight: 300;
+  background: rgba(255,255,255,.9);
+  color: var(--brown);
+  font-size: 20px;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-  transition: all 0.25s ease;
-}
-
-.gallery-prev:hover,
-.gallery-next:hover {
-  background: #6b4b35;
-  color: white;
-  transform: translateY(-50%) scale(1.08);
 }
 
 .gallery-prev {
-  left: 12px;
+  left: 10px;
 }
 
 .gallery-next {
-  right: 12px;
+  right: 10px;
 }
 
 .gallery-counter {
   position: absolute;
-  bottom: 12px;
+  bottom: 10px;
   right: 12px;
-  background: rgba(40, 30, 23, 0.75);
-  color: white;
-  padding: 5px 11px;
+  padding: 5px 9px;
   border-radius: 20px;
-  font-size: 12px;
+  background: rgba(0,0,0,.55);
+  color: white;
+  font-size: 11px;
 }
 
 .property-info {
   padding: 20px;
 }
 
-.property-info h3 {
+.property-info h2 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  font-weight: 500;
+  font-size: 26px;
+  font-weight: 600;
   color: var(--brown);
+  margin-bottom: 8px;
 }
 
-.property-info p {
+.property-zone {
   font-size: 11px;
-  margin-top: 8px;
-  line-height: 1.7;
+  color: #927e6e;
+  margin-bottom: 12px;
 }
 
 .property-price {
-  font-size: 15px !important;
+  font-size: 20px;
   font-weight: 600;
   color: var(--brown);
+  margin-bottom: 14px;
 }
 
-.property-info a {
+.property-price small {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.property-description {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #62574e;
+  margin-bottom: 15px;
+}
+
+.property-features {
+  font-size: 11px;
+  line-height: 2;
+  color: #66594f;
+  margin-bottom: 18px;
+}
+
+.property-features span {
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.property-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.drive-button,
+.location-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin: 12px 8px 0 0;
-  padding: 12px 18px;
-  background: #eee5d8;
-  color: #493222;
-  text-decoration: none;
-  border: 1px solid #d5c3ad;
+  padding: 11px 15px;
+  background: var(--beige);
+  color: var(--brown);
+  border: 1px solid var(--beige-dark);
   border-radius: 30px;
+  text-decoration: none;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: all 0.3s ease;
+  transition: .3s ease;
 }
 
-.property-info a:hover {
-  background: #6b4b35;
-  color: #ffffff;
-  border-color: #6b4b35;
+.drive-button:hover,
+.location-button:hover {
+  background: var(--beige-dark);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(73, 50, 34, 0.18);
 }
 
-.property-info a.property-whatsapp {
-  background: var(--whatsapp);
-  color: white;
-  border-color: var(--whatsapp);
-}
-
-.property-info a.property-whatsapp:hover {
-  background: var(--whatsapp-dark);
-  border-color: var(--whatsapp-dark);
-}
-
-.contact {
-  background: var(--brown);
-  color: white;
-  text-align: center;
-  padding: 75px 20px;
-}
-
-.contact span {
-  color: var(--beige);
-  font-size: 10px;
-  letter-spacing: 4px;
-}
-
-.contact h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 45px;
-  font-weight: 300;
-  margin: 12px 0;
-}
-
-.contact p {
-  font-size: 12px;
-  line-height: 2;
-  margin-bottom: 25px;
-}
-
-.whatsapp {
+.property-whatsapp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px 25px;
-  background: var(--whatsapp);
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  border: none;
+  padding: 11px 15px;
+  background: #25D366;
+  color: white;
   border-radius: 30px;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.22);
-  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .3s ease;
 }
 
-.whatsapp:hover {
-  background: var(--whatsapp-dark);
-  color: #ffffff;
+.property-whatsapp:hover {
+  background: #1eae54;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
 }
 
-.whatsapp svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+.empty-state {
+  text-align: center;
+  padding: 40px 15px;
+  color: #9a8879;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+}
+
+.contact-section {
+  background: var(--brown-dark);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.contact-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.contact-section p {
+  font-size: 12px;
+  color: #e2d7ca;
+  margin-bottom: 22px;
+}
+
+.main-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 23px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  border-radius: 35px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+.main-whatsapp:hover {
+  background: #1eae54;
+  transform: translateY(-2px);
 }
 
 footer {
-  background: var(--dark);
-  color: white;
+  background: var(--brown-dark);
+  color: #cbbdaf;
+  border-top: 1px solid rgba(255,255,255,.12);
   text-align: center;
-  padding: 30px 15px;
-}
-
-.footer-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 43px;
-  font-weight: 300;
-  letter-spacing: 9px;
-}
-
-footer p {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #c8b9a9;
-  margin-top: 8px;
+  padding: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 @media (max-width: 600px) {
   .logo {
-    font-size: 64px;
-    letter-spacing: 9px;
-  }
-
-  .brand {
-    font-size: 10px;
-    letter-spacing: 5px;
+    font-size: 48px;
   }
 
   nav {
     gap: 20px;
   }
 
-  nav a {
-    font-size: 9px;
+  .section-title h1 {
+    font-size: 33px;
   }
 
-  .section {
-    padding: 55px 16px;
+  .property-grid {
+    grid-template-columns: 1fr;
   }
 
-  .filters {
-    flex-direction: column;
-  }
-
-  .filters select {
-    width: 100%;
-  }
-
-  .property-gallery {
-    height: 230px;
+  .property-buttons a {
+    flex: 1 1 auto;
   }
 }
 </style>
@@ -420,33 +384,29 @@ footer p {
 
 <body>
 
-<header id="inicio">
+<header>
   <div class="logo">AMA</div>
-  <div class="brand">REAL ESTATE</div>
-  <div class="slogan">Tu puerta al paraíso en Tulum</div>
+  <div class="logo-subtitle">REAL ESTATE</div>
+  <p class="tagline">Tu puerta al paraíso en Tulum</p>
 </header>
 
 <nav>
-  <a href="#inicio">INICIO</a>
-  <a href="#propiedades">PROPIEDADES</a>
-  <a href="#contacto">CONTACTO</a>
+  <a href="#inicio">Inicio</a>
+  <a href="#propiedades">Propiedades</a>
+  <a href="#contacto">Contacto</a>
 </nav>
 
-<section class="hero">
-  <div class="hero-content"></div>
-</section>
+<section class="hero" id="inicio"></section>
 
-<section class="section" id="propiedades">
+<main id="propiedades" class="container">
 
-  <div class="section-heading">
-    <span>AMA REAL ESTATE</span>
-    <h2>Propiedades en renta</h2>
-    <p>Descubrí espacios pensados para disfrutar Tulum.</p>
+  <div class="section-title">
+    <h1>Propiedades en renta</h1>
+    <p>Encontrá tu próximo hogar en Tulum</p>
   </div>
 
   <div class="filters">
-
-    <select id="zone">
+    <select id="zone" onchange="renderProperties()">
       <option value="">Todas las zonas</option>
       <option value="Centro">Centro</option>
       <option value="Aldea Zama">Aldea Zama</option>
@@ -458,60 +418,45 @@ footer p {
       <option value="Riviera Tulum">Riviera Tulum</option>
     </select>
 
-    <select id="rooms">
-      <option value="">Todas las opciones</option>
+    <select id="rooms" onchange="renderProperties()">
+      <option value="">Recámaras</option>
       <option value="estudio">Estudio</option>
       <option value="1">1 recámara</option>
       <option value="2">2 recámaras</option>
       <option value="3">3 recámaras</option>
     </select>
-
   </div>
 
-  <div class="property-grid" id="propertyGrid"></div>
+  <div id="propertyGrid" class="property-grid"></div>
 
-  <div class="empty-state" id="emptyState">
-    <h3>Próximamente</h3>
-    <p>
-      Estamos preparando nuestra selección de propiedades en renta en Tulum.<br>
-      Consultanos para conocer las opciones disponibles.
-    </p>
+  <div id="emptyState" class="empty-state" style="display:none;">
+    Próximamente
   </div>
 
-</section>
+</main>
 
-<section class="contact" id="contacto">
-  <span>ESTAMOS PARA AYUDARTE</span>
-  <h2>Encontrá tu lugar en Tulum</h2>
-  <p>Contactá a AMA Real Estate y recibí asesoramiento personalizado.</p>
+<section class="contact-section" id="contacto">
+  <h2>¿Buscás una propiedad en Tulum?</h2>
+  <p>Contactanos y encontraremos una opción para vos.</p>
 
-  <a class="whatsapp"
+  <a class="main-whatsapp"
      href="https://wa.me/529845438962?text=Hola%2C%20quisiera%20consultar%20por%20una%20propiedad%20en%20Tulum."
      target="_blank"
      rel="noopener noreferrer">
-
-    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-      <path d="M16 .5A15.5 15.5 0 0 0 2.6 23.8L.5 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.2c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.7zm7-9.5c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.3-2.9-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 .9.4 1.7.7 2.3.8 1 .3 1.9.2 2.6.1.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5z"/>
-    </svg>
-
-    CONSULTAR POR WHATSAPP
+    <span>☏</span> Contactar por WhatsApp
   </a>
 </section>
 
 <footer>
-  <div class="footer-logo">AMA</div>
-  <p>REAL ESTATE · TULUM, MÉXICO</p>
-  <p>Tu puerta al paraíso en Tulum</p>
+  AMA REAL ESTATE · TULUM, QUINTANA ROO
 </footer>
 
 <script>
-
-/* Las propiedades reales se agregarán aquí. */
 const properties = [
   {
     title: "Departamento en renta – Complejo Sukuun",
     zone: "Tumben Kaa",
-    description: "Planta baja con patio privado.",
+    description: "Departamento en planta baja con patio privado, ubicado en el Complejo Sukuun, Tulum.",
     price: 10000,
     rooms: 1,
     furnished: true,
@@ -523,10 +468,12 @@ const properties = [
       "Lavadora",
       "Alberca compartida",
       "Asador compartido",
-      "Pet friendly"
+      "Pet friendly",
+      "Amueblado"
     ],
     photos: [],
     driveAlbum: "https://drive.google.com/drive/folders/1kG-R6LSNkOjjX3aBdwt7imcezObryO5D",
+    location: "https://maps.app.goo.gl/brYDs2hnvjz6ZtRw8?g_st=ac",
     whatsapp: "529845438962"
   }
 ];
@@ -535,7 +482,6 @@ const grid = document.getElementById('propertyGrid');
 const empty = document.getElementById('emptyState');
 
 function renderProperties() {
-
   const zone = document.getElementById('zone').value;
   const rooms = document.getElementById('rooms').value;
 
@@ -546,8 +492,7 @@ function renderProperties() {
 
   grid.innerHTML = '';
 
-  filtered.forEach(property => {
-
+  filtered.forEach((property, index) => {
     const card = document.createElement('article');
     card.className = 'property-card';
 
@@ -555,22 +500,18 @@ function renderProperties() {
       typeof photo === 'string' && photo.trim() !== ''
     );
 
-    const gallery = photos.length ? `
-      <div class="property-gallery">
+    let currentPhoto = 0;
 
-        <img class="gallery-image"
-          src="${photos[0]}"
-          alt="${property.title}">
-
-        <button class="gallery-prev" type="button" aria-label="Foto anterior">‹</button>
-        <button class="gallery-next" type="button" aria-label="Foto siguiente">›</button>
-
-        <div class="gallery-counter">
-          <span class="gallery-current">1</span> / ${photos.length}
-        </div>
-
-      </div>
-    ` : '';
+    const galleryContent = photos.length
+      ? `
+        <img class="gallery-image" src="${photos[0]}" alt="${property.title}">
+        ${photos.length > 1 ? `
+          <button class="gallery-arrow gallery-prev" aria-label="Foto anterior">‹</button>
+          <button class="gallery-arrow gallery-next" aria-label="Foto siguiente">›</button>
+          <span class="gallery-counter">1 / ${photos.length}</span>
+        ` : ''}
+      `
+      : `<div class="gallery-placeholder">AMA Real Estate</div>`;
 
     const price = property.price
       ? '$' + Number(property.price).toLocaleString('es-MX') + ' MXN'
@@ -580,81 +521,83 @@ function renderProperties() {
       ? 'Estudio'
       : property.rooms + ' recámara(s)';
 
-    const featureText = (property.features || []).join(' · ');
+    const featureText = (property.features || []).map(feature =>
+      `<span>• ${feature}</span>`
+    ).join('');
+
+    const furnishedText = property.furnished
+      ? 'Amueblado'
+      : 'Sin amueblar';
 
     const driveLink = property.driveAlbum
-      ? `<a href="${property.driveAlbum}" target="_blank" rel="noopener">Ver álbum completo</a>`
+      ? `<a class="drive-button" href="${property.driveAlbum}" target="_blank" rel="noopener noreferrer">📷 Ver álbum completo</a>`
+      : '';
+
+    const locationLink = property.location
+      ? `<a class="location-button" href="${property.location}" target="_blank" rel="noopener noreferrer">📍 Ver ubicación</a>`
       : '';
 
     const whatsappLink = property.whatsapp
-      ? `<a class="property-whatsapp" href="https://wa.me/${String(property.whatsapp).replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>`
+      ? `<a class="property-whatsapp" href="https://wa.me/${String(property.whatsapp).replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">☏ Consultar por WhatsApp</a>`
       : '';
 
     card.innerHTML = `
-      ${gallery}
+      <div class="gallery">
+        ${galleryContent}
+      </div>
 
       <div class="property-info">
+        <h2>${property.title}</h2>
 
-        <h3>${property.title}</h3>
+        <p class="property-zone">📍 ${property.zone} · Tulum</p>
 
-        <p>${property.zone}</p>
+        <div class="property-price">
+          ${price} <small>/ mes</small>
+        </div>
 
-        <p>${property.description || ''}</p>
+        <p class="property-description">
+          ${property.description || ''}
+        </p>
 
-        <p class="property-price">${price}</p>
+        <div class="property-features">
+          <span>• ${roomText}</span>
+          <span>• ${property.bathrooms || 1} baño(s)</span>
+          <span>• ${furnishedText}</span>
+          ${featureText}
+        </div>
 
-        <p>${roomText} · ${property.bathrooms || 0} baño(s)</p>
-
-        <p>${property.furnished ? 'Amueblado' : 'Sin amueblar'}</p>
-
-        ${featureText ? `<p>${featureText}</p>` : ''}
-
-        ${driveLink}
-
-        ${whatsappLink}
-
+        <div class="property-buttons">
+          ${driveLink}
+          ${locationLink}
+          ${whatsappLink}
+        </div>
       </div>
     `;
 
-    grid.appendChild(card);
-
-    if (photos.length) {
-
-      let currentPhoto = 0;
-
+    if (photos.length > 1) {
       const image = card.querySelector('.gallery-image');
-      const counter = card.querySelector('.gallery-current');
-
-      function showPhoto(index) {
-
-        currentPhoto = (index + photos.length) % photos.length;
-
-        image.src = photos[currentPhoto];
-        counter.textContent = currentPhoto + 1;
-      }
+      const counter = card.querySelector('.gallery-counter');
 
       card.querySelector('.gallery-prev').addEventListener('click', () => {
-        showPhoto(currentPhoto - 1);
+        currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
+        image.src = photos[currentPhoto];
+        counter.textContent = `${currentPhoto + 1} / ${photos.length}`;
       });
 
       card.querySelector('.gallery-next').addEventListener('click', () => {
-        showPhoto(currentPhoto + 1);
+        currentPhoto = (currentPhoto + 1) % photos.length;
+        image.src = photos[currentPhoto];
+        counter.textContent = `${currentPhoto + 1} / ${photos.length}`;
       });
-
     }
 
+    grid.appendChild(card);
   });
 
   empty.style.display = filtered.length ? 'none' : 'block';
-
 }
 
-['zone', 'rooms'].forEach(id => {
-  document.getElementById(id).addEventListener('change', renderProperties);
-});
-
 renderProperties();
-
 </script>
 
 </body>
