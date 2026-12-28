@@ -1,144 +1,452 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMA Real Estate | Tulum</title>
+<title>AMA Real Estate | Rentas en Tulum</title>
+<meta name="description" content="Descubrí propiedades en renta en Tulum con AMA Real Estate. Tu puerta al paraíso en Tulum.">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:#242424;
- background:#faf9f6;
+:root {
+  --brown: #49352c;
+  --dark: #211b18;
+  --beige: #d9c7ae;
+  --cream: #f7f4ef;
+  --white: #ffffff;
+  --text: #3b332e;
 }
-header{
- background:#202020;
- color:white;
- padding:25px 20px;
- text-align:center;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header h1{
- letter-spacing:4px;
- margin:0;
- font-size:27px;
+
+html {
+  scroll-behavior: smooth;
 }
-header p{color:#c5b69d;margin-bottom:0}
-nav{
- background:#fff;
- padding:15px;
- text-align:center;
- border-bottom:1px solid #ddd;
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
 }
-nav a{
- color:#333;
- text-decoration:none;
- margin:0 10px;
- font-size:14px;
+
+header {
+  background: var(--cream);
+  text-align: center;
+  padding: 30px 15px 24px;
 }
-.hero{
- background:linear-gradient(120deg,#292929,#655b4c);
- color:white;
- text-align:center;
- padding:75px 20px;
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 76px;
+  font-weight: 300;
+  letter-spacing: 12px;
+  line-height: 1;
+  color: var(--brown);
 }
-.hero h2{font-size:32px;margin:0 0 15px}
-.hero p{color:#e1d9ce;line-height:1.6}
-.btn{
- display:inline-block;
- background:#b69b72;
- color:white;
- padding:13px 25px;
- text-decoration:none;
- margin-top:15px;
- border-radius:3px;
+
+.brand {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  letter-spacing: 7px;
+  margin-top: 8px;
+  color: var(--brown);
 }
-section{
- max-width:1100px;
- margin:auto;
- padding:45px 20px;
+
+.slogan {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+  color: #8c7868;
+  text-transform: uppercase;
 }
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:27px}
-.properties{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:22px;
+
+nav {
+  background: var(--brown);
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  padding: 17px 10px;
 }
-.card{
- background:white;
- border:1px solid #e5e1da;
- border-radius:5px;
- overflow:hidden;
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
-.photo{
- height:210px;
- background:#e9e5de;
- display:flex;
- align-items:center;
- justify-content:center;
- color:#777;
+
+nav a:hover {
+  color: var(--beige);
 }
-.card-content{padding:20px}
-.card h3{margin-top:0}
-.price{color:#a58a61;font-weight:bold}
-.card p{line-height:1.5;color:#666}
-footer{
- background:#202020;
- color:white;
- text-align:center;
- padding:35px 20px;
+
+.hero {
+  min-height: 470px;
+  background:
+    linear-gradient(rgba(30, 24, 20, .35), rgba(30, 24, 20, .55)),
+    url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1800&q=85') center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
 }
-footer p{color:#c5b69d}
+
+.hero-content {
+  color: white;
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 12px;
+  letter-spacing: 3px;
+  line-height: 2;
+  text-transform: uppercase;
+}
+
+.section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 22px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading span {
+  color: #9b8069;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--brown);
+  font-size: 43px;
+  font-weight: 400;
+  margin-top: 8px;
+}
+
+.section-heading p {
+  font-size: 12px;
+  margin-top: 10px;
+  color: #81766e;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.filters input,
+.filters select {
+  min-width: 170px;
+  padding: 13px;
+  border: 1px solid #ded5ca;
+  background: white;
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  outline: none;
+}
+
+.empty-state {
+  text-align: center;
+  background: white;
+  padding: 55px 20px;
+  border: 1px solid #e9e1d7;
+}
+
+.empty-state h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--brown);
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #81766e;
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.property-card {
+  background: white;
+  border: 1px solid #e8e0d7;
+}
+
+.property-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.property-info {
+  padding: 20px;
+}
+
+.property-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--brown);
+}
+
+.property-info p {
+  font-size: 11px;
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.property-price {
+  font-size: 15px !important;
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.contact {
+  background: var(--brown);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.contact span {
+  color: var(--beige);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.contact h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 45px;
+  font-weight: 300;
+  margin: 12px 0;
+}
+
+.contact p {
+  font-size: 12px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.whatsapp {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 1px solid var(--beige);
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.whatsapp:hover {
+  background: var(--beige);
+  color: var(--brown);
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 43px;
+  font-weight: 300;
+  letter-spacing: 9px;
+}
+
+footer p {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #c8b9a9;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .logo {
+    font-size: 64px;
+    letter-spacing: 9px;
+  }
+
+  .brand {
+    font-size: 10px;
+    letter-spacing: 5px;
+  }
+
+  nav {
+    gap: 20px;
+  }
+
+  nav a {
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 390px;
+  }
+
+  .section {
+    padding: 55px 16px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>AMA REAL ESTATE</h1>
-<p>Tu puerta al paraíso en Tulum</p>
+<header id="inicio">
+  <div class="logo">AMA</div>
+  <div class="brand">REAL ESTATE</div>
+  <div class="slogan">Tu puerta al paraíso en Tulum</div>
 </header>
 
 <nav>
-<a href="#inicio">Inicio</a>
-<a href="#propiedades">Propiedades</a>
-<a href="#contacto">Contacto</a>
+  <a href="#inicio">INICIO</a>
+  <a href="#propiedades">PROPIEDADES</a>
+  <a href="#contacto">CONTACTO</a>
 </nav>
 
-<div class="hero" id="inicio">
-<h2>Encontrá tu próximo hogar</h2>
-<p>Descubrí propiedades en renta y venta<br>en Tulum, México.</p>
-<a href="#propiedades" class="btn">VER PROPIEDADES</a>
-</div>
-
-<section id="propiedades">
-<div class="section-title">
-<h2>Nuestras propiedades</h2>
-<p>Encontrá el espacio ideal para vos.</p>
-</div>
-
-<div class="properties">
-
-<!-- AQUÍ AGREGAREMOS LAS PROPIEDADES -->
-
-<div class="card">
-<div class="photo">Fotografía de la propiedad</div>
-<div class="card-content">
-<h3>Próximamente</h3>
-<p>Estamos preparando nuestro catálogo de propiedades.</p>
-<p class="price">Consultá disponibilidad</p>
-</div>
-</div>
-
-</div>
+<section class="hero">
+  <div class="hero-content">
+    <h1>Encontrá tu próximo hogar en Tulum</h1>
+    <p>Propiedades seleccionadas para vivir una experiencia única</p>
+  </div>
 </section>
 
-<footer id="contacto">
-<h2>AMA REAL ESTATE</h2>
-<p>Tu puerta al paraíso en Tulum</p>
-<p>Consultá por nuestras propiedades.</p>
+<section class="section" id="propiedades">
+
+  <div class="section-heading">
+    <span>AMA REAL ESTATE</span>
+    <h2>Propiedades en renta</h2>
+    <p>Descubrí espacios pensados para disfrutar Tulum.</p>
+  </div>
+
+  <div class="filters">
+    <input type="text" id="search" placeholder="Buscar propiedad...">
+
+    <select id="zone">
+      <option value="">Todas las zonas</option>
+    </select>
+
+    <select id="rooms">
+      <option value="">Habitaciones</option>
+      <option value="1">1 habitación</option>
+      <option value="2">2 habitaciones</option>
+      <option value="3">3 habitaciones</option>
+    </select>
+  </div>
+
+  <div class="property-grid" id="propertyGrid"></div>
+
+  <div class="empty-state" id="emptyState">
+    <h3>Próximamente</h3>
+    <p>Estamos preparando nuestra selección de propiedades en renta en Tulum.<br>
+    Consultanos para conocer las opciones disponibles.</p>
+  </div>
+
+</section>
+
+<section class="contact" id="contacto">
+  <span>ESTAMOS PARA AYUDARTE</span>
+  <h2>Encontrá tu lugar en Tulum</h2>
+  <p>Contactá a AMA Real Estate y recibí asesoramiento personalizado.</p>
+  <a class="whatsapp" href="#contacto">CONSULTAR POR WHATSAPP</a>
+</section>
+
+<footer>
+  <div class="footer-logo">AMA</div>
+  <p>REAL ESTATE · TULUM, MÉXICO</p>
+  <p>Tu puerta al paraíso en Tulum</p>
 </footer>
+
+<script>
+/*
+  Las propiedades se cargarán manualmente aquí.
+  No agregues datos hasta que preparemos juntos la primera ficha.
+*/
+const properties = [];
+
+const grid = document.getElementById('propertyGrid');
+const empty = document.getElementById('emptyState');
+
+function renderProperties() {
+  const search = document.getElementById('search').value.toLowerCase();
+  const zone = document.getElementById('zone').value;
+  const rooms = document.getElementById('rooms').value;
+
+  const filtered = properties.filter(property => {
+    return property.title.toLowerCase().includes(search) &&
+      (!zone || property.zone === zone) &&
+      (!rooms || String(property.rooms) === rooms);
+  });
+
+  grid.innerHTML = '';
+
+  filtered.forEach(property => {
+    const card = document.createElement('article');
+    card.className = 'property-card';
+
+    card.innerHTML = `
+      <img src="${property.image}" alt="${property.title}">
+      <div class="property-info">
+        <h3>${property.title}</h3>
+        <p>${property.zone}</p>
+        <p>${property.description}</p>
+        <p class="property-price">${property.price}</p>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  empty.style.display = filtered.length ? 'none' : 'block';
+}
+
+['search', 'zone', 'rooms'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderProperties);
+});
+
+renderProperties();
+</script>
 
 </body>
 </html>
