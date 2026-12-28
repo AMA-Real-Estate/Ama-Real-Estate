@@ -7,7 +7,69 @@
 <meta name="description" content="Descubrí propiedades en renta en Tulum con AMA Real Estate. Tu puerta al paraíso en Tulum.">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+.property-gallery {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: #e9e1d5;
+}
 
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-prev,
+.gallery-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(40, 30, 23, 0.75);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.gallery-prev {
+  left: 12px;
+}
+
+.gallery-next {
+  right: 12px;
+}
+
+.gallery-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(40, 30, 23, 0.75);
+  color: white;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.property-info a {
+  display: inline-block;
+  margin: 8px 8px 0 0;
+  padding: 10px 14px;
+  background: #6b4b35;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.property-info a:hover {
+  background: #493222;
+}
 <style>
 :root {
   --brown: #49352c;
@@ -400,7 +462,28 @@ footer p {
   Las propiedades se cargarán manualmente aquí.
   No agregues datos hasta que preparemos juntos la primera ficha.
 */
-const properties = [];
+const properties = [
+  {
+    id: 1,
+    title: "Departamento en renta",
+    price: 0,
+    zone: "La Veleta",
+    rooms: 1,
+    bathrooms: 1,
+    furnished: true,
+    description: "Descripción de la propiedad.",
+    features: [],
+    photos: [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    driveAlbum: "",
+    whatsapp: ""
+  }
+];
 
 const grid = document.getElementById('propertyGrid');
 const empty = document.getElementById('emptyState');
@@ -411,7 +494,7 @@ function renderProperties() {
 
   const filtered = properties.filter(property => {
     return (!zone || property.zone === zone) &&
-  (!rooms || String(property.rooms) === rooms);
+      (!rooms || String(property.rooms) === rooms);
   });
 
   grid.innerHTML = '';
@@ -420,17 +503,73 @@ function renderProperties() {
     const card = document.createElement('article');
     card.className = 'property-card';
 
+    const photos = property.photos.filter(photo => photo.trim() !== '');
+
     card.innerHTML = `
-      <img src="${property.image}" alt="${property.title}">
+      <div class="property-gallery">
+        <img class="gallery-image"
+          src="${photos[0] || ''}"
+          alt="${property.title}"
+          onerror="this.style.display='none'">
+
+        <button class="gallery-prev" type="button">‹</button>
+        <button class="gallery-next" type="button">›</button>
+
+        <div class="gallery-counter">
+          <span class="gallery-current">1</span> / ${photos.length}
+        </div>
+      </div>
+
       <div class="property-info">
         <h3>${property.title}</h3>
         <p>${property.zone}</p>
         <p>${property.description}</p>
-        <p class="property-price">${property.price}</p>
+
+        <p class="property-price">
+          ${property.price ? '$' + Number(property.price).toLocaleString('es-MX') + ' MXN' : 'Consultar precio'}
+        </p>
+
+        <p>${property.rooms === 'estudio' ? 'Estudio' : property.rooms + ' recámara(s)'} · ${property.bathrooms} baño(s)</p>
+
+        <p>${property.furnished ? 'Amueblado' : 'Sin amueblar'}</p>
+
+        <p>${property.features.join(' · ')}</p>
+
+        <a href="${property.driveAlbum}" target="_blank" rel="noopener">
+          Ver álbum completo
+        </a>
+
+        <a href="https://wa.me/${property.whatsapp}" target="_blank" rel="noopener">
+          Consultar por WhatsApp
+        </a>
       </div>
     `;
 
     grid.appendChild(card);
+
+    let currentPhoto = 0;
+    const image = card.querySelector('.gallery-image');
+    const counter = card.querySelector('.gallery-current');
+
+    function showPhoto(index) {
+      if (!photos.length) return;
+      currentPhoto = (index + photos.length) % photos.length;
+      image.style.display = 'block';
+      image.src = photos[currentPhoto];
+      counter.textContent = currentPhoto + 1;
+    }
+
+    card.querySelector('.gallery-prev').addEventListener('click', () => {
+      showPhoto(currentPhoto - 1);
+    });
+
+    card.querySelector('.gallery-next').addEventListener('click', () => {
+      showPhoto(currentPhoto + 1);
+    });
+
+    if (!photos.length) {
+      card.querySelector('.property-gallery').style.display = 'none';
+    }
   });
 
   empty.style.display = filtered.length ? 'none' : 'block';
