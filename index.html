@@ -406,14 +406,12 @@ const grid = document.getElementById('propertyGrid');
 const empty = document.getElementById('emptyState');
 
 function renderProperties() {
-  const search = document.getElementById('search').value.toLowerCase();
   const zone = document.getElementById('zone').value;
   const rooms = document.getElementById('rooms').value;
 
   const filtered = properties.filter(property => {
-    return property.title.toLowerCase().includes(search) &&
-      (!zone || property.zone === zone) &&
-      (!rooms || String(property.rooms) === rooms);
+    return (!zone || property.zone === zone) &&
+  (!rooms || String(property.rooms) === rooms);
   });
 
   grid.innerHTML = '';
@@ -438,8 +436,8 @@ function renderProperties() {
   empty.style.display = filtered.length ? 'none' : 'block';
 }
 
-['search', 'zone', 'rooms'].forEach(id => {
-  document.getElementById(id).addEventListener('input', renderProperties);
+['zone', 'rooms'].forEach(id => {
+  document.getElementById(id).addEventListener('change', renderProperties);
 });
 
 renderProperties();
