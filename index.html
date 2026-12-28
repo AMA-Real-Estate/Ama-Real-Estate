@@ -451,58 +451,71 @@ footer {
   AMA REAL ESTATE · TULUM, QUINTANA ROO
 </footer>
 
-<script>
-const properties = [
-  {
-    title: "Departamento en renta – Complejo Sukuun",
-    zone: "Tumben Kaa",
-    description: "Planta baja con patio privado.",
-    price: 10000,
-    rooms: 1,
-    furnished: true,
-    bathrooms: 1,
-    features: [
-      "Sala",
-      "Cocina equipada",
-      "Patio privado",
-      "Lavadora",
-      "Alberca compartida",
-      "Asador compartido",
-      "Pet friendly",
-    ],
-    photos: [
-  "images/IMG-20260512-WA0024.jpg",
-  "images/IMG-20260512-WA0025.jpg",
-  "images/IMG-20260512-WA0028.jpg",
-  "images/IMG-20260512-WA0023.jpg",
-  "images/IMG-20260512-WA0030 (2).jpg"
-],
-    driveAlbum: "https://drive.google.com/drive/folders/1kG-R6LSNkOjjX3aBdwt7imcezObryO5D",
-    location: "https://maps.app.goo.gl/brYDs2hnvjz6ZtRw8?g_st=ac",
-    whatsapp: "529845438962"
-  }
-];
 
-const grid = document.getElementById('propertyGrid');
-const empty = document.getElementById('emptyState');
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://sstnwjzdhialfkhjuced.supabase.co";
+const SUPABASE_KEY = "sb_publishable_K9ItGXOU7EbJXUMXuHYxdA_53wkdNqr";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let properties = [];
+
+const grid = document.getElementById("propertyGrid");
+const empty = document.getElementById("emptyState");
+
+async function loadProperties() {
+  grid.innerHTML = "<p style='text-align:center'>Cargando propiedades...</p>";
+
+  const { data, error } = await db
+    .from("properties")
+    .select("*")
+    .eq("status", "disponible")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    grid.innerHTML = "";
+    empty.style.display = "block";
+    empty.textContent = "No se pudieron cargar las propiedades. Intentá nuevamente más tarde.";
+    console.error("Error Supabase:", error.message);
+    return;
+  }
+
+  properties = data.map(p => ({
+    title: p.title,
+    zone: p.zone || "",
+    description: p.description || "",
+    price: p.price,
+    rooms: p.rooms,
+    bathrooms: p.bathrooms,
+    furnished: p.furnished,
+    features: p.features || [],
+    photos: p.photos || [],
+    driveAlbum: p.drive_album || "",
+    location: p.location_url || "",
+    whatsapp: p.whatsapp || ""
+  }));
+
+  renderProperties();
+}
 
 function renderProperties() {
-  const zone = document.getElementById('zone').value;
-  const rooms = document.getElementById('rooms').value;
+  const zone = document.getElementById("zone").value;
+  const rooms = document.getElementById("rooms").value;
 
   const filtered = properties.filter(property => {
     return (!zone || property.zone === zone) &&
       (!rooms || String(property.rooms) === rooms);
   });
 
-  grid.innerHTML = '';
+  grid.innerHTML = "";
 
-  filtered.forEach((property, index) => {
-    const card = document.createElement('article');
-    card.className = 'property-card';
+  filtered.forEach(property => {
+    const card = document.createElement("article");
+    card.className = "property-card";
 
     const photos = (property.photos || []).filter(photo =>
-      typeof photo === 'string' && photo.trim() !== ''
+      typeof photo === "string" && photo.trim() !== ""
     );
 
     let currentPhoto = 0;
@@ -514,37 +527,39 @@ function renderProperties() {
           <button class="gallery-arrow gallery-prev" aria-label="Foto anterior">‹</button>
           <button class="gallery-arrow gallery-next" aria-label="Foto siguiente">›</button>
           <span class="gallery-counter">1 / ${photos.length}</span>
-        ` : ''}
+        ` : ""}
       `
       : `<div class="gallery-placeholder">AMA Real Estate</div>`;
 
     const price = property.price
-      ? '$' + Number(property.price).toLocaleString('es-MX') + ' MXN'
-      : 'Consultar precio';
+      ? "$" + Number(property.price).toLocaleString("es-MX") + " MXN"
+      : "Consultar precio";
 
-    const roomText = property.rooms === 'estudio'
-      ? 'Estudio'
-      : property.rooms + ' recámara(s)';
+    const roomText = property.rooms === "estudio"
+      ? "Estudio"
+      : property.rooms
+        ? property.rooms + " recámara(s)"
+        : "";
 
     const featureText = (property.features || []).map(feature =>
       `<span>• ${feature}</span>`
-    ).join('');
+    ).join("");
 
     const furnishedText = property.furnished
-      ? 'Amueblado'
-      : 'Sin amueblar';
+      ? "Amueblado"
+      : "Sin amueblar";
 
     const driveLink = property.driveAlbum
       ? `<a class="drive-button" href="${property.driveAlbum}" target="_blank" rel="noopener noreferrer">📷 Ver álbum completo</a>`
-      : '';
+      : "";
 
     const locationLink = property.location
       ? `<a class="location-button" href="${property.location}" target="_blank" rel="noopener noreferrer">📍 Ver ubicación</a>`
-      : '';
+      : "";
 
     const whatsappLink = property.whatsapp
-      ? `<a class="property-whatsapp" href="https://wa.me/${String(property.whatsapp).replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">☏ Consultar por WhatsApp</a>`
-      : '';
+      ? `<a class="property-whatsapp" href="https://wa.me/${String(property.whatsapp).replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer">☏ Consultar por WhatsApp</a>`
+      : "";
 
     card.innerHTML = `
       <div class="gallery">
@@ -561,12 +576,12 @@ function renderProperties() {
         </div>
 
         <p class="property-description">
-          ${property.description || ''}
+          ${property.description}
         </p>
 
         <div class="property-features">
-          <span>• ${roomText}</span>
-          <span>• ${property.bathrooms || 1} baño(s)</span>
+          ${roomText ? `<span>• ${roomText}</span>` : ""}
+          ${property.bathrooms ? `<span>• ${property.bathrooms} baño(s)</span>` : ""}
           <span>• ${furnishedText}</span>
           ${featureText}
         </div>
@@ -580,16 +595,16 @@ function renderProperties() {
     `;
 
     if (photos.length > 1) {
-      const image = card.querySelector('.gallery-image');
-      const counter = card.querySelector('.gallery-counter');
+      const image = card.querySelector(".gallery-image");
+      const counter = card.querySelector(".gallery-counter");
 
-      card.querySelector('.gallery-prev').addEventListener('click', () => {
+      card.querySelector(".gallery-prev").addEventListener("click", () => {
         currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
         image.src = photos[currentPhoto];
         counter.textContent = `${currentPhoto + 1} / ${photos.length}`;
       });
 
-      card.querySelector('.gallery-next').addEventListener('click', () => {
+      card.querySelector(".gallery-next").addEventListener("click", () => {
         currentPhoto = (currentPhoto + 1) % photos.length;
         image.src = photos[currentPhoto];
         counter.textContent = `${currentPhoto + 1} / ${photos.length}`;
@@ -599,11 +614,16 @@ function renderProperties() {
     grid.appendChild(card);
   });
 
-  empty.style.display = filtered.length ? 'none' : 'block';
+  empty.style.display = filtered.length ? "none" : "block";
+  empty.textContent = "Próximamente";
 }
 
-renderProperties();
+document.getElementById("zone").addEventListener("change", renderProperties);
+document.getElementById("rooms").addEventListener("change", renderProperties);
+
+loadProperties();
 </script>
+
 
 </body>
 </html>
