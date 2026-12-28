@@ -296,22 +296,24 @@ async function checkSession() {
   loadProperties();
 }
 
-document.getElementById("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  showMessage(loginMessage,"Ingresando...");
 
-  const {error} = await db.auth.signInWithPassword({
-    email:document.getElementById("email").value,
-    password:document.getElementById("password").value
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showMessage(loginMessage, "Ingresando...");
+
+  const { error } = await db.auth.signInWithPassword({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
   });
 
   if (error) {
-  showMessage(loginMessage,"Error: " + error.message,true);
-  return;
+    showMessage(loginMessage, "Error: " + error.message, true);
+    return;
   }
 
   await checkSession();
 });
+
 
 document.getElementById("logout").addEventListener("click",async()=>{
   await db.auth.signOut();
